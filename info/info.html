@@ -1,0 +1,1157 @@
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    .wrap {
+        padding: 0.5rem 0 2rem;
+        font-family: var(--font-sans);
+    }
+
+    .section-label {
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--color-text-tertiary);
+        margin: 28px 0 10px;
+    }
+
+    .section-label:first-child {
+        margin-top: 0;
+    }
+
+    /* --- NAV TABS --- */
+    .tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .tab {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        border: 0.5px solid var(--color-border-secondary);
+        color: var(--color-text-secondary);
+        background: transparent;
+        transition: all .15s;
+    }
+
+    .tab.active {
+        background: var(--color-text-primary);
+        color: var(--color-background-primary);
+        border-color: var(--color-text-primary);
+    }
+
+    .panel {
+        display: none;
+    }
+
+    .panel.active {
+        display: block;
+    }
+
+    /* --- CARDS & GRID --- */
+    .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .card {
+        background: var(--color-background-secondary);
+        border: 0.5px solid var(--color-border-tertiary);
+        border-radius: 12px;
+        padding: 14px 16px;
+    }
+
+    .card-sm {
+        background: var(--color-background-secondary);
+        border: 0.5px solid var(--color-border-tertiary);
+        border-radius: 8px;
+        padding: 10px 12px;
+    }
+
+    .card-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+        margin-bottom: 4px;
+    }
+
+    .card-sub {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        line-height: 1.6;
+    }
+
+    .big-num {
+        font-size: 22px;
+        font-weight: 500;
+    }
+
+    .muted {
+        color: var(--color-text-secondary);
+        font-size: 12px;
+        margin-top: 3px;
+    }
+
+    /* --- BADGES --- */
+    .badge {
+        display: inline-block;
+        padding: 2px 9px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    .b-gray {
+        background: #F1EFE8;
+        color: #444441;
+    }
+
+    .b-blue {
+        background: #E6F1FB;
+        color: #185FA5;
+    }
+
+    .b-teal {
+        background: #E1F5EE;
+        color: #0F6E56;
+    }
+
+    .b-amber {
+        background: #FAEEDA;
+        color: #854F0B;
+    }
+
+    .b-purple {
+        background: #EEEDFE;
+        color: #3C3489;
+    }
+
+    .b-coral {
+        background: #FAECE7;
+        color: #712B13;
+    }
+
+    .b-green {
+        background: #EAF3DE;
+        color: #3B6D11;
+    }
+
+    @media(prefers-color-scheme:dark) {
+        .b-gray {
+            background: #2C2C2A;
+            color: #D3D1C7;
+        }
+
+        .b-blue {
+            background: #042C53;
+            color: #85B7EB;
+        }
+
+        .b-teal {
+            background: #04342C;
+            color: #5DCAA5;
+        }
+
+        .b-amber {
+            background: #412402;
+            color: #FAC775;
+        }
+
+        .b-purple {
+            background: #26215C;
+            color: #CECBF6;
+        }
+
+        .b-coral {
+            background: #4A1B0C;
+            color: #F0997B;
+        }
+
+        .b-green {
+            background: #173404;
+            color: #C0DD97;
+        }
+    }
+
+    /* --- TABLE --- */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    thead th {
+        padding: 8px 10px;
+        font-weight: 500;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--color-text-secondary);
+        border-bottom: 1px solid var(--color-border-tertiary);
+        text-align: left;
+    }
+
+    thead th:not(:first-child) {
+        text-align: center;
+    }
+
+    tbody td {
+        padding: 8px 10px;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+        color: var(--color-text-primary);
+        vertical-align: middle;
+    }
+
+    tbody td:not(:first-child) {
+        text-align: center;
+    }
+
+    tbody tr:hover td {
+        background: var(--color-background-secondary);
+    }
+
+    .sec-row td {
+        background: var(--color-background-secondary);
+        font-weight: 500;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-text-tertiary);
+        padding: 6px 10px;
+    }
+
+    .yes {
+        color: #1D9E75;
+        font-size: 14px;
+    }
+
+    .no {
+        color: var(--color-text-tertiary);
+        font-size: 14px;
+    }
+
+    .partial {
+        font-size: 11px;
+        font-weight: 500;
+        color: #BA7517;
+    }
+
+    .featured-col {
+        background: rgba(99, 153, 34, 0.06);
+    }
+
+    @media(prefers-color-scheme:dark) {
+        .featured-col {
+            background: rgba(99, 153, 34, 0.1);
+        }
+    }
+
+    /* --- PHASE BLOCKS --- */
+    .phase {
+        border: 0.5px solid var(--color-border-tertiary);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+    }
+
+    .phase-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+    }
+
+    .phase-time {
+        font-size: 11px;
+        color: var(--color-text-tertiary);
+        margin-left: auto;
+    }
+
+    .items2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+    }
+
+    .item {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        display: flex;
+        gap: 6px;
+        align-items: flex-start;
+        line-height: 1.5;
+    }
+
+    .dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 4px;
+    }
+
+    .dg {
+        background: #1D9E75;
+    }
+
+    .da {
+        background: #BA7517;
+    }
+
+    .dp {
+        background: #7F77DD;
+    }
+
+    .goal-bar {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 0.5px solid var(--color-border-tertiary);
+        font-size: 12px;
+        color: var(--color-text-secondary);
+    }
+
+    .goal-bar strong {
+        color: var(--color-text-primary);
+    }
+
+    /* --- FUNNEL --- */
+    .funnel-step {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 12px 0;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+    }
+
+    .funnel-step:last-child {
+        border-bottom: none;
+    }
+
+    .fnum {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 500;
+        flex-shrink: 0;
+    }
+
+    .fn1 {
+        background: #E1F5EE;
+        color: #0F6E56;
+    }
+
+    .fn2 {
+        background: #FAEEDA;
+        color: #854F0B;
+    }
+
+    .fn3 {
+        background: #EEEDFE;
+        color: #3C3489;
+    }
+
+    .fn4 {
+        background: #EAF3DE;
+        color: #3B6D11;
+    }
+
+    @media(prefers-color-scheme:dark) {
+        .fn1 {
+            background: #085041;
+            color: #9FE1CB;
+        }
+
+        .fn2 {
+            background: #633806;
+            color: #FAC775;
+        }
+
+        .fn3 {
+            background: #26215C;
+            color: #CECBF6;
+        }
+
+        .fn4 {
+            background: #173404;
+            color: #C0DD97;
+        }
+    }
+
+    .fstep-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+        margin-bottom: 3px;
+    }
+
+    .fstep-body {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        line-height: 1.6;
+    }
+
+    .arrow-down {
+        text-align: center;
+        color: var(--color-text-tertiary);
+        font-size: 14px;
+        padding: 2px 0;
+    }
+
+    /* --- INCOME CALC --- */
+    .income-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 0.5px solid var(--color-border-tertiary);
+        font-size: 13px;
+    }
+
+    .income-row:last-child {
+        border-bottom: none;
+        font-weight: 500;
+    }
+
+    .income-label {
+        color: var(--color-text-secondary);
+    }
+
+    .income-val {
+        font-weight: 500;
+        color: var(--color-text-primary);
+    }
+
+    .green-val {
+        color: #1D9E75;
+        font-weight: 500;
+    }
+
+    /* highlight row */
+    .hl-row td {
+        background: #EAF3DE !important;
+    }
+
+    @media(prefers-color-scheme:dark) {
+        .hl-row td {
+            background: #173404 !important;
+        }
+    }
+
+    .note-box {
+        background: var(--color-background-secondary);
+        border-left: 3px solid var(--color-border-secondary);
+        border-radius: 0 8px 8px 0;
+        padding: 10px 14px;
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        line-height: 1.6;
+    }
+
+    .note-box strong {
+        color: var(--color-text-primary);
+    }
+</style>
+
+<div class="wrap">
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('pricing')">Pricing plans</div>
+        <div class="tab" onclick="switchTab('compare')">Full comparison</div>
+        <div class="tab" onclick="switchTab('income')">Income math</div>
+        <div class="tab" onclick="switchTab('scale')">Scale roadmap</div>
+        <div class="tab" onclick="switchTab('funnel')">Upsell funnel</div>
+    </div>
+
+    <!-- ============ PRICING PLANS ============ -->
+    <div id="panel-pricing" class="panel active">
+        <div class="section-label">7 packages — final lineup</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;">
+
+            <div class="card">
+                <span class="badge b-gray" style="margin-bottom:8px">Layout pack</span>
+                <div class="big-num">₹10–15K</div>
+                <div class="muted">Ready template, 1 hr deploy</div>
+                <div style="margin-top:10px;font-size:12px;color:var(--color-text-secondary);line-height:1.6">
+                    5 ready layouts · Logo/color swap · 5–8 listings · WhatsApp button · Contact form · Mobile ready
+                </div>
+                <div style="margin-top:8px;font-size:11px;color:var(--color-text-tertiary)">+₹3–5K/yr AMC</div>
+            </div>
+
+            <div class="card">
+                <span class="badge b-blue" style="margin-bottom:8px">Basic</span>
+                <div class="big-num">₹25K</div>
+                <div class="muted">Custom site, basic CRM</div>
+                <div style="margin-top:10px;font-size:12px;color:var(--color-text-secondary);line-height:1.6">
+                    Custom layout · Gallery · Lead form + table · Search/filter · SEO URLs · Mobile
+                </div>
+                <div style="margin-top:8px;font-size:11px;color:var(--color-text-tertiary)">~3–4 din delivery</div>
+            </div>
+
+            <div class="card" style="border:1.5px solid #639922;">
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+                    <span class="badge b-teal">Growth</span>
+                    <span style="font-size:10px;color:#3B6D11;font-weight:500">Recommended</span>
+                </div>
+                <div class="big-num">₹45K</div>
+                <div class="muted">Full-featured portal</div>
+                <div style="margin-top:10px;font-size:12px;color:var(--color-text-secondary);line-height:1.6">
+                    Admin panel · Full CRM · Gallery + Swiper · Amenities/FAQs · Testimonials · SEO complete
+                </div>
+                <div style="margin-top:8px;font-size:11px;color:var(--color-text-tertiary)">~5–6 din delivery</div>
+            </div>
+
+            <div class="card">
+                <span class="badge b-amber" style="margin-bottom:8px">Professional</span>
+                <div class="big-num">₹60K</div>
+                <div class="muted">Wave India level</div>
+                <div style="margin-top:10px;font-size:12px;color:var(--color-text-secondary);line-height:1.6">
+                    Everything in Growth · GSAP animations · Compare engine · PWA · HR module · Blog CMS
+                </div>
+                <div style="margin-top:8px;font-size:11px;color:var(--color-text-tertiary)">~7–8 din delivery</div>
+            </div>
+
+            <div class="card">
+                <span class="badge b-purple" style="margin-bottom:8px">Business</span>
+                <div class="big-num">₹75K</div>
+                <div class="muted">Laravel + VPS</div>
+                <div style="margin-top:10px;font-size:12px;color:var(--color-text-secondary);line-height:1.6">
+                    Laravel 11 · Redis cache · Lead assignment · Follow-up calendar · Agent dashboard · Analytics
+                </div>
+                <div style="margin-top:8px;font-size:11px;color:var(--color-text-tertiary)">~10–12 din delivery</div>
+            </div>
+
+            <div class="card">
+                <span class="badge b-coral" style="margin-bottom:8px">Enterprise</span>
+                <div class="big-num">₹1.25L</div>
+                <div class="muted">Headless + API ready</div>
+                <div style="margin-top:10px;font-size:12px;color:var(--color-text-secondary);line-height:1.6">
+                    Next.js frontend · Laravel API · Kanban CRM · WhatsApp integration · REST API · Multilingual
+                </div>
+                <div style="margin-top:8px;font-size:11px;color:var(--color-text-tertiary)">~15–18 din delivery</div>
+            </div>
+
+            <div class="card" style="border:0.5px dashed var(--color-border-secondary);">
+                <span class="badge b-green" style="margin-bottom:8px">Phase 2 only</span>
+                <div class="big-num" style="color:var(--color-text-secondary)">₹1.5L–2L</div>
+                <div class="muted">6+ months baad add karo</div>
+                <div style="margin-top:10px;font-size:12px;color:var(--color-text-secondary);line-height:1.6">
+                    Jab ₹1L+ project deliver kar lo · Team grow ho · Tab naturally position hoga
+                </div>
+                <div style="margin-top:8px;font-size:11px;color:var(--color-text-tertiary)">Abhi menu pe mat rakhna
+                </div>
+            </div>
+
+        </div>
+
+        <div class="note-box" style="margin-top:16px">
+            <strong>Vibe coding advantage:</strong> ₹45K ka project 5–6 din mein deliver hota hai. Client ko 3 weeks ki
+            timeline do. Baaki time QA, revisions aur polishing mein lagao. Client ko delivery speed kabhi mat batao —
+            woh value ke liye pay karta hai, time ke liye nahi.
+        </div>
+    </div>
+
+    <!-- ============ FULL COMPARISON ============ -->
+    <div id="panel-compare" class="panel">
+        <div class="section-label">Feature vs package — complete matrix</div>
+        <div style="overflow-x:auto;">
+            <table style="min-width:600px">
+                <thead>
+                    <tr>
+                        <th style="width:32%">Feature</th>
+                        <th>Layout<br><span style="font-size:10px;font-weight:400">₹10–15K</span></th>
+                        <th>Basic<br><span style="font-size:10px;font-weight:400">₹25K</span></th>
+                        <th class="featured-col">Growth<br><span style="font-size:10px;font-weight:400">₹45K ★</span>
+                        </th>
+                        <th>Pro<br><span style="font-size:10px;font-weight:400">₹60K</span></th>
+                        <th>Business<br><span style="font-size:10px;font-weight:400">₹75K</span></th>
+                        <th>Enterprise<br><span style="font-size:10px;font-weight:400">₹1.25L</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="sec-row">
+                        <td colspan="7">Tech stack</td>
+                    </tr>
+                    <tr>
+                        <td>Backend</td>
+                        <td style="font-size:11px">Static HTML</td>
+                        <td style="font-size:11px">Core PHP</td>
+                        <td class="featured-col" style="font-size:11px">Core PHP</td>
+                        <td style="font-size:11px">Core PHP</td>
+                        <td style="font-size:11px">Laravel 11</td>
+                        <td style="font-size:11px">Laravel API</td>
+                    </tr>
+                    <tr>
+                        <td>Frontend</td>
+                        <td style="font-size:11px">Tailwind</td>
+                        <td style="font-size:11px">Blade+TW</td>
+                        <td class="featured-col" style="font-size:11px">Blade+TW</td>
+                        <td style="font-size:11px">Blade+TW</td>
+                        <td style="font-size:11px">Blade+Alpine</td>
+                        <td style="font-size:11px">Next.js</td>
+                    </tr>
+                    <tr>
+                        <td>Hosting</td>
+                        <td style="font-size:11px">Shared</td>
+                        <td style="font-size:11px">Shared</td>
+                        <td class="featured-col" style="font-size:11px">Shared</td>
+                        <td style="font-size:11px">Shared</td>
+                        <td style="font-size:11px">VPS</td>
+                        <td style="font-size:11px">VPS+CDN</td>
+                    </tr>
+
+                    <tr class="sec-row">
+                        <td colspan="7">Admin & listings</td>
+                    </tr>
+                    <tr>
+                        <td>Admin login</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td class="featured-col"><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Property CRUD (full fields)</td>
+                        <td><span class="no">✗</span></td>
+                        <td>Basic</td>
+                        <td class="featured-col"><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Gallery + Swiper</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Amenities / FAQs / RERA</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>SEO clean URLs</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td class="featured-col"><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Property status workflow</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Bulk CSV import</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+
+                    <tr class="sec-row">
+                        <td colspan="7">CRM / leads</td>
+                    </tr>
+                    <tr>
+                        <td>Contact form + lead table</td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td class="featured-col"><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Lead status + follow-up</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Export CSV + email alert</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Lead assignment to agents</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kanban pipeline view</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>WhatsApp / SMS API</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+
+                    <tr class="sec-row">
+                        <td colspan="7">Frontend / public site</td>
+                    </tr>
+                    <tr>
+                        <td>Full homepage + all pages</td>
+                        <td>1 page</td>
+                        <td><span class="yes">✓</span></td>
+                        <td class="featured-col"><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Search + filters</td>
+                        <td><span class="no">✗</span></td>
+                        <td>Basic</td>
+                        <td class="featured-col"><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Compare engine</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>GSAP animations</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Blog / Insights CMS</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Google Maps</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>PWA</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Multilingual (Hindi/EN)</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+
+                    <tr class="sec-row">
+                        <td colspan="7">HR + Advanced</td>
+                    </tr>
+                    <tr>
+                        <td>HR module (employees + attendance)</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>REST API (mobile app ready)</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Google Analytics + GTM</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Auto DB backup + monitoring</td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td class="featured-col"><span class="no">✗</span></td>
+                        <td><span class="no">✗</span></td>
+                        <td><span class="yes">✓</span></td>
+                        <td><span class="yes">✓</span></td>
+                    </tr>
+
+                    <tr class="sec-row">
+                        <td colspan="7">Delivery</td>
+                    </tr>
+                    <tr class="hl-row">
+                        <td>Actual delivery time (vibe coding)</td>
+                        <td style="font-size:11px">1 ghanta</td>
+                        <td style="font-size:11px">3–4 din</td>
+                        <td class="featured-col" style="font-size:11px">5–6 din</td>
+                        <td style="font-size:11px">7–8 din</td>
+                        <td style="font-size:11px">10–12 din</td>
+                        <td style="font-size:11px">15–18 din</td>
+                    </tr>
+                    <tr>
+                        <td>Client ko quote karo</td>
+                        <td style="font-size:11px">Same day</td>
+                        <td style="font-size:11px">1–2 weeks</td>
+                        <td class="featured-col" style="font-size:11px">2–3 weeks</td>
+                        <td style="font-size:11px">3–4 weeks</td>
+                        <td style="font-size:11px">6–8 weeks</td>
+                        <td style="font-size:11px">10–12 weeks</td>
+                    </tr>
+                    <tr>
+                        <td>Post-launch support</td>
+                        <td style="font-size:11px">2 weeks</td>
+                        <td style="font-size:11px">1 month</td>
+                        <td class="featured-col" style="font-size:11px">1 month</td>
+                        <td style="font-size:11px">1.5 month</td>
+                        <td style="font-size:11px">2 months</td>
+                        <td style="font-size:11px">3 months</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ============ INCOME MATH ============ -->
+    <div id="panel-income" class="panel">
+        <div class="section-label">Monthly income scenarios — realistic targets</div>
+
+        <div class="grid2" style="margin-bottom:16px">
+            <div>
+                <div
+                    style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em">
+                    Abhi (mixed clients)</div>
+                <div class="card">
+                    <div class="income-row"><span class="income-label">Layout pack × 3</span><span
+                            class="income-val">₹36,000</span></div>
+                    <div class="income-row"><span class="income-label">Basic × 1</span><span
+                            class="income-val">₹25,000</span></div>
+                    <div class="income-row"><span class="income-label">AMC recurring (20 clients)</span><span
+                            class="income-val">₹6,000</span></div>
+                    <div class="income-row"><span class="income-label">Total</span><span
+                            class="big-num green-val">₹67,000</span></div>
+                </div>
+                <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:6px">~14 din kaam, rest free
+                </div>
+            </div>
+            <div>
+                <div
+                    style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em">
+                    3 months baad (better clients)</div>
+                <div class="card">
+                    <div class="income-row"><span class="income-label">Layout pack × 2</span><span
+                            class="income-val">₹24,000</span></div>
+                    <div class="income-row"><span class="income-label">Growth ₹45K × 1</span><span
+                            class="income-val">₹45,000</span></div>
+                    <div class="income-row"><span class="income-label">AMC recurring (40 clients)</span><span
+                            class="income-val">₹12,000</span></div>
+                    <div class="income-row"><span class="income-label">Total</span><span
+                            class="big-num green-val">₹81,000</span></div>
+                </div>
+                <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:6px">~16 din kaam</div>
+            </div>
+        </div>
+
+        <div class="grid2">
+            <div>
+                <div
+                    style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em">
+                    6 months baad (target)</div>
+                <div class="card">
+                    <div class="income-row"><span class="income-label">Layout pack × 2</span><span
+                            class="income-val">₹24,000</span></div>
+                    <div class="income-row"><span class="income-label">Professional ₹60K × 1</span><span
+                            class="income-val">₹60,000</span></div>
+                    <div class="income-row"><span class="income-label">AMC recurring (70 clients)</span><span
+                            class="income-val">₹21,000</span></div>
+                    <div class="income-row"><span class="income-label">Total</span><span
+                            class="big-num green-val">₹1,05,000</span></div>
+                </div>
+                <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:6px">AMC hi tera safety net ban
+                    jayega</div>
+            </div>
+            <div>
+                <div
+                    style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em">
+                    1 year baad (dream target)</div>
+                <div class="card">
+                    <div class="income-row"><span class="income-label">Layout pack × 3</span><span
+                            class="income-val">₹36,000</span></div>
+                    <div class="income-row"><span class="income-label">Business ₹75K × 1</span><span
+                            class="income-val">₹75,000</span></div>
+                    <div class="income-row"><span class="income-label">AMC recurring (100+ clients)</span><span
+                            class="income-val">₹35,000</span></div>
+                    <div class="income-row"><span class="income-label">Total</span><span
+                            class="big-num green-val">₹1,46,000</span></div>
+                </div>
+                <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:6px">AMC alone ₹35K — even if no
+                    new project</div>
+            </div>
+        </div>
+
+        <div class="note-box">
+            <strong>AMC is the real game:</strong> Har layout client se ₹3–5K/year lo. 100 clients × ₹3,500 avg =
+            ₹3.5L/year sirf renewals se — bina koi nayi project kiye. Ye tera passive income layer hai. Isliye layout
+            clients ko saste mein lene mein koi dikkat nahi — woh long-term recurring revenue hain.
+        </div>
+    </div>
+
+    <!-- ============ SCALE ROADMAP ============ -->
+    <div id="panel-scale" class="panel">
+        <div class="section-label">Phase-wise growth plan</div>
+
+        <div class="phase">
+            <div class="phase-head">
+                <span class="badge b-teal">Phase 1</span>
+                <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Productize karo — abhi
+                    se</span>
+                <span class="phase-time">0–3 months</span>
+            </div>
+            <div class="items2">
+                <div class="item"><span class="dot dg"></span>5 ready layouts banao aur live demo pe rakhao</div>
+                <div class="item"><span class="dot dg"></span>Layout package properly price karo (₹12K sweet spot)</div>
+                <div class="item"><span class="dot dg"></span>AMC contract template ready karo</div>
+                <div class="item"><span class="dot dg"></span>Wave India portfolio pe properly showcase karo</div>
+                <div class="item"><span class="dot dg"></span>Layout clients ko aggressively close karo</div>
+                <div class="item"><span class="dot dg"></span>Core PHP projects mein ek clean folder structure banao
+                </div>
+            </div>
+            <div class="goal-bar"><strong>Goal:</strong> 15+ layout clients AMC pe, ek ₹45K project close karo</div>
+        </div>
+
+        <div class="phase">
+            <div class="phase-head">
+                <span class="badge b-amber">Phase 2</span>
+                <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Client pool shift
+                    karo</span>
+                <span class="phase-time">3–6 months</span>
+            </div>
+            <div class="items2">
+                <div class="item"><span class="dot da"></span>LinkedIn pe Gurugram/NCR real estate firms target karo
+                </div>
+                <div class="item"><span class="dot da"></span>Mid-size developers ke marketing managers connect karo
+                </div>
+                <div class="item"><span class="dot da"></span>₹45K–₹60K range mein 2–3 projects close karo</div>
+                <div class="item"><span class="dot da"></span>Har project ka case study banao (before/after)</div>
+                <div class="item"><span class="dot da"></span>Laravel 11 seekhna shuru karo (part time)</div>
+                <div class="item"><span class="dot da"></span>Sub-contractor ek dhundo for overflow work</div>
+            </div>
+            <div class="goal-bar"><strong>Goal:</strong> Monthly ₹80K+ consistently, ek ₹75K project close karo</div>
+        </div>
+
+        <div class="phase">
+            <div class="phase-head">
+                <span class="badge b-purple">Phase 3</span>
+                <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Ticket size badhao</span>
+                <span class="phase-time">6–12 months</span>
+            </div>
+            <div class="items2">
+                <div class="item"><span class="dot dp"></span>Laravel stack pe shift ho jao completely</div>
+                <div class="item"><span class="dot dp"></span>₹75K–₹1.25L range focus karo</div>
+                <div class="item"><span class="dot dp"></span>Ek dedicated developer part-time hire karo</div>
+                <div class="item"><span class="dot dp"></span>Real estate niche mein referral network banao</div>
+                <div class="item"><span class="dot dp"></span>₹1.5L package quietly test karo ek client pe</div>
+                <div class="item"><span class="dot dp"></span>White-label option explore karo (agencies ke liye)</div>
+            </div>
+            <div class="goal-bar"><strong>Goal:</strong> Monthly ₹1.2L+, AMC base ₹30K+/month ho jaye</div>
+        </div>
+
+        <div class="phase">
+            <div class="phase-head">
+                <span class="badge b-coral">Phase 4</span>
+                <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Agency mode</span>
+                <span class="phase-time">1 year+</span>
+            </div>
+            <div class="items2">
+                <div class="item"><span class="dot da"></span>3–4 log ki team</div>
+                <div class="item"><span class="dot da"></span>₹1.5L–₹2L packages officially launch karo</div>
+                <div class="item"><span class="dot da"></span>Large builders target karo (M3M, Elan level)</div>
+                <div class="item"><span class="dot da"></span>SaaS white-label product explore karo</div>
+                <div class="item"><span class="dot da"></span>NCR mein real estate tech agency brand banao</div>
+                <div class="item"><span class="dot da"></span>Inbound leads SEO/content se generate karo</div>
+            </div>
+            <div class="goal-bar"><strong>Goal:</strong> Monthly ₹2L+, known name in NCR real estate tech</div>
+        </div>
+    </div>
+
+    <!-- ============ UPSELL FUNNEL ============ -->
+    <div id="panel-funnel" class="panel">
+        <div class="section-label">Client journey — layout se enterprise tak</div>
+
+        <div class="funnel-step">
+            <div class="fnum fn1">1</div>
+            <div>
+                <div class="fstep-title">Entry — Layout pack (₹10–15K)</div>
+                <div class="fstep-body">Broker ya small agent aata hai. Budget kam hai. Tu 1 ghante mein site de deta
+                    hai. Client khush. AMC sign kara lo — ₹3–4K/year. Tera cost: 1–2 ghante. Margin: ~90%.</div>
+            </div>
+        </div>
+        <div class="arrow-down">↓ 3–6 mahine baad</div>
+
+        <div class="funnel-step">
+            <div class="fnum fn2">2</div>
+            <div>
+                <div class="fstep-title">First upsell — Admin panel add karo (₹8–12K)</div>
+                <div class="fstep-body">"Bhai, khud se properties update karna hai." — Yahi moment hai. Admin panel add
+                    karo. Ab woh ₹22–27K total dega. Aur tum dono ka relationship deepen ho gaya.</div>
+            </div>
+        </div>
+        <div class="arrow-down">↓ Thoda aur time</div>
+
+        <div class="funnel-step">
+            <div class="fnum fn3">3</div>
+            <div>
+                <div class="fstep-title">Second upsell — CRM / leads (₹10–15K)</div>
+                <div class="fstep-body">"Leads track nahi ho rahe, pata nahi kitne log aaye." — CRM add karo. Ab woh
+                    ₹35–40K total dega. Practically ₹45K Growth package mil gaya — lekin incrementally.</div>
+            </div>
+        </div>
+        <div class="arrow-down">↓ Business thoda bada hua</div>
+
+        <div class="funnel-step">
+            <div class="fnum fn4">4</div>
+            <div>
+                <div class="fstep-title">Full rebuild — Growth / Professional (₹45–60K)</div>
+                <div class="fstep-body">Ab woh trust kar chuka hai tujh par. "Bhai, naya proper site chahiye — pura." Ab
+                    ₹45K–₹60K naturally milega. Client ne waise bhi ₹35K+ de diya tha — upgrade easy sell hai.</div>
+            </div>
+        </div>
+
+        <div class="note-box" style="margin-top:16px">
+            <strong>Key insight:</strong> Layout pack sirf ₹12K ka deal nahi hai — ye ek long-term client acquisition
+            channel hai. Ek layout client over 2–3 years mein ₹50K–₹80K total de sakta hai (setup + addons + AMC +
+            rebuild). Isliye inhe saste mein lo — ROI bahut zyada hai.
+        </div>
+
+        <div class="section-label" style="margin-top:20px">Add-on pricing list — ready rakhna</div>
+        <div class="grid3">
+            <div class="card-sm">
+                <div class="card-title">Admin panel</div>
+                <div class="card-sub">+₹8,000–12,000</div>
+            </div>
+            <div class="card-sm">
+                <div class="card-title">Lead CRM</div>
+                <div class="card-sub">+₹10,000–15,000</div>
+            </div>
+            <div class="card-sm">
+                <div class="card-title">Gallery + Swiper</div>
+                <div class="card-sub">+₹3,000</div>
+            </div>
+            <div class="card-sm">
+                <div class="card-title">Google Maps</div>
+                <div class="card-sub">+₹2,000</div>
+            </div>
+            <div class="card-sm">
+                <div class="card-title">Extra page</div>
+                <div class="card-sub">+₹1,000/page</div>
+            </div>
+            <div class="card-sm">
+                <div class="card-title">Logo design</div>
+                <div class="card-sub">+₹2,000–3,000</div>
+            </div>
+            <div class="card-sm">
+                <div class="card-title">Custom layout</div>
+                <div class="card-sub">+₹3,000–5,000</div>
+            </div>
+            <div class="card-sm">
+                <div class="card-title">SEO setup (full)</div>
+                <div class="card-sub">+₹5,000</div>
+            </div>
+            <div class="card-sm">
+                <div class="card-title">WhatsApp chatbot</div>
+                <div class="card-sub">+₹8,000</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(id) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        event.target.classList.add('active');
+        document.getElementById('panel-' + id).classList.add('active');
+    }
+</script>
